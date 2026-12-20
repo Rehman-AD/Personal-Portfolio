@@ -30,6 +30,7 @@ export const palette = {
   cobalt: "#2D4BFF",
   coral: "#E8734A",
   steel: "#8FB3C9",
+  orchid: "#B84DFF",
 
   shadow: "#000000",
 } as const;

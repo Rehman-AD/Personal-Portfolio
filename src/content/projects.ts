@@ -33,7 +33,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Medusa", "Three.js", "Blender", "PostgreSQL"],
     color: "var(--palette-coral)",
     year: "2026",
-    role: "Solo build: product, design, code and AWS hosting",
+    role: "Solo build: product, design and code",
     platform: "Web app · E-commerce",
     links: { article: "https://medium.com/@rehmand110/rang-rail-c3db4879fb18" },
     cover: { src: "/images/projects/rang-rail/cover.webp", alt: "Rang Rail: design it in 3D, wear it for real. Three custom garments on a rail." },
@@ -62,9 +62,9 @@ export const projects: Project[] = [
           "Every garment is modelled with Python scripts in Blender, then compressed with glTF-Transform so it loads quickly on a phone. When staff save a product, the backend launches Blender itself, renders up to four colourways and adds the pictures to the shop. No photo shoot is needed for a new colour.",
       },
       {
-        heading: "Shipping it",
+        heading: "Getting it ready to launch",
         body:
-          "The store runs on AWS with Docker, systemd and Caddy. One production bug, a stale catalogue after edits, was fixed by having the storefront refresh catalogue data every 60 seconds.",
+          "The store isn't public yet. It's set up to run on AWS with Docker, systemd and Caddy. Testing that setup surfaced a stale-catalogue bug after product edits, which I fixed by having the storefront refresh catalogue data every 60 seconds.",
       },
     ],
     stack: [
@@ -78,6 +78,62 @@ export const projects: Project[] = [
       { src: "/images/projects/rang-rail/product-colour-sweep.webp", alt: "Hoodie product page with colour rail, print zones and sizes", caption: "The product page mid colour change, with print zones and sizes alongside." },
       { src: "/images/projects/rang-rail/laptop-admin.webp", alt: "Admin 3D editor showing colours, colour groups and a live preview", caption: "The admin 3D editor: staff set colours, groups and print zones with a live preview." },
       { src: "/images/projects/rang-rail/blender-renders.webp", alt: "Three hoodie renders produced by Blender on the server", caption: "Studio renders produced by Blender on the server when a product is saved." },
+    ],
+  },
+  {
+    slug: "glamverse",
+    title: "GlamVerse",
+    summary:
+      "An AI fashion store where shoppers see clothes on themselves before buying, get style advice from their own photo, and chat with a voice-enabled AI stylist.",
+    tags: ["Next.js", "Gemini", "FastAPI", "MediaPipe", "Firebase"],
+    color: "var(--palette-orchid)",
+    year: "2026",
+    role: "Developer. Built the full app for a university final-year project team",
+    platform: "Web app · AI",
+    links: { repo: "https://github.com/Rehman-AD/tryon" },
+    cover: { src: "/images/projects/glamverse/cover.webp", alt: "GlamVerse landing page on a laptop: Fashion Meets Intelligence", fit: "contain" },
+    highlights: [
+      "Virtual try-on: upload a photo and see yourself wearing any product in the store, or any garment photo you bring",
+      "Upload guard: an AI check rejects banners, posters and non-clothing images before a try-on runs",
+      "Style analysis from one photo (face shape, skin tone, body type), with outfit suggestions by occasion, weather and budget",
+      "AI stylist chat that knows your analysis, with voice input and spoken replies",
+      "A complete store: catalogue and filters, wishlist, cart, cash-on-delivery checkout, order history and an admin panel",
+    ],
+    sections: [
+      {
+        heading: "The brief",
+        body:
+          "A university final-year project team needed an online fashion store that removes the guesswork from buying clothes online. I built the whole application: the Next.js storefront, the AI features and a separate Python service for photo analysis.",
+      },
+      {
+        heading: "Virtual try-on",
+        body:
+          "The browser resizes the shopper's photo and the garment image, and an AI check confirms both are suitable. The server then asks Google's Gemini image models to redraw the person wearing the garment, keeping their face, pose and background. If one model is unavailable it falls back to the next, and if all of them fail the shopper still gets a written styling suggestion instead of an error.",
+      },
+      {
+        heading: "Style analysis",
+        body:
+          "A FastAPI service reads a single photo. YOLOv8 finds the person, MediaPipe maps 478 face landmarks and the body's pose, and the skin tone is measured from a cheek sample and placed on the 10-point Monk scale. Those results feed a recommendation engine that suggests outfits for the chosen occasion, weather and budget. When a Claude vision key is configured it's used first, with the local models as the fallback.",
+      },
+      {
+        heading: "Built to keep working",
+        body:
+          "API keys stay on the server, every request is logged with an ID and timing, and each AI feature fails gracefully: a missing key or a busy model shows a clear message instead of breaking the store.",
+      },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"] },
+      { group: "AI", items: ["Gemini image models", "Gemini 2.0 Flash", "Claude vision (optional)", "Deepgram speech-to-text"] },
+      { group: "Computer vision", items: ["Python", "FastAPI", "YOLOv8", "MediaPipe", "OpenCV"] },
+      { group: "Data & auth", items: ["Firebase Authentication", "Firebase Realtime Database"] },
+    ],
+    gallery: [
+      { src: "/images/projects/glamverse/laptop-store.webp", alt: "GlamVerse store on a laptop with category filters and featured products", caption: "The store: categories, search by name or #tag, and featured pieces." },
+      { src: "/images/projects/glamverse/product-sheet.webp", alt: "Product sheet for the Midnight Velvet Dress with sizes, colours and a Virtual Try-On button", caption: "Every product opens a sheet with sizes, colours, stock and a one-click virtual try-on." },
+      { src: "/images/projects/glamverse/custom-tryon.webp", alt: "Custom virtual try-on page with upload areas for your photo and a garment", caption: "Custom try-on: bring your own photo and any garment image." },
+      { src: "/images/projects/glamverse/ai-analysis.webp", alt: "AI analysis page with camera capture and occasion, weather and budget preferences", caption: "Style analysis: capture or upload a photo, set the occasion, weather and budget." },
+      { src: "/images/projects/glamverse/laptop-chat.webp", alt: "The GlamVerse AI stylist chat open over the store", caption: "The AI stylist, with suggested questions and a microphone for voice input." },
+      { src: "/images/projects/glamverse/phones.webp", alt: "GlamVerse landing page and store on two phones", caption: "Fully responsive on phones." },
     ],
   },
   {
