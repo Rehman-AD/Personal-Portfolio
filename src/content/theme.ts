@@ -17,18 +17,17 @@ export const palette = {
   slate: "#12161B", // dark sections: skills strip, gallery, selected work, footer
   night: "#0B0E13", // deepest sections: contact, mobile menu
 
-  // accents
-  cobalt: "#2D4BFF", // accent on light backgrounds
-  periwinkle: "#7088FF", // accent on dark backgrounds, glows
-  electric: "#4F6BFF", // send button
-  mist: "#C9D6DF", // soft glow behind the hero photo, About card
-  rose: "#DA7B93", // accent lines: scroll-progress lines, hover borders, underlines
-  wine: "#2E151B", // buttons
+  // THE accent — one vibrant colour for everything that should pop:
+  // buttons, the dot after the name, the ring around the profile photo,
+  // coloured text, progress lines, hover borders, glows.
+  vibrant: "#FF4D6D",
+  mist: "#C9D6DF", // soft neutral glow behind the hero photo, About card
 
   // extras
   ok: "#2FBF71", // "available" dot, success messages
   error: "#FF9A9A", // error messages
   gold: "#FFE9B8", // little lights in the contact section
+  cobalt: "#2D4BFF", // project card colour
   coral: "#E8734A", // project card colour
   steel: "#8FB3C9", // project card colour
   shadow: "#000000", // shadows

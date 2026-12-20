@@ -14,20 +14,20 @@
   --line: color-mix(in srgb, var(--ink) 14%, var(--bg));
   --panel: light-dark(var(--palette-white), color-mix(in srgb, var(--palette-cream) 5%, var(--palette-ink)));
 
-  /* accents */
-  --accent: light-dark(var(--palette-cobalt), var(--palette-periwinkle)); /* fills, lines, highlights */
-  --accent-ink: var(--accent); /* accent used as text */
-  --accent-strong: var(--palette-electric); /* primary action button */
-  --on-accent: var(--palette-white); /* text placed on an accent fill */
-  --accent-2: var(--palette-periwinkle); /* glows */
-  --accent-line: var(--palette-rose); /* lines: progress bars, hover borders, underlines */
+  /* the one vibrant accent — everything that should pop uses it */
+  --accent: var(--palette-vibrant); /* fills, dots, rings, highlights */
+  --accent-line: var(--accent); /* progress lines, hover borders, underlines */
+  --accent-2: var(--accent); /* glows */
+  /* accent as text: on light backgrounds it's deepened a touch so small text stays readable */
+  --accent-ink: light-dark(color-mix(in srgb, var(--palette-vibrant) 80%, var(--palette-charcoal)), var(--palette-vibrant));
+  --on-accent: var(--palette-charcoal); /* text placed on an accent fill (best contrast on a bright colour) */
 
   /* buttons */
-  --btn: var(--palette-wine);
-  --btn-ink: var(--palette-white);
-  --btn-hover: color-mix(in srgb, var(--palette-wine) 72%, var(--palette-rose));
-  --btn-edge: transparent; /* outline; turns rose on dark sections so wine stays visible */
-  --mist: var(--palette-mist); /* soft background glow */
+  --btn: var(--accent);
+  --btn-ink: var(--on-accent);
+  --btn-hover: color-mix(in srgb, var(--palette-vibrant) 82%, var(--palette-white));
+  --btn-edge: transparent;
+  --mist: var(--palette-mist); /* soft neutral background glow */
 
   /* sections */
   --section-dark: var(--palette-slate); /* skills strip, gallery, work, footer, case-study header */
@@ -54,8 +54,7 @@
   --mute: color-mix(in srgb, var(--palette-cream) 66%, var(--bg));
   --line: color-mix(in srgb, var(--palette-cream) 13%, var(--bg));
   --panel: color-mix(in srgb, var(--palette-cream) 5%, var(--bg));
-  --accent: var(--palette-periwinkle);
-  --btn-edge: color-mix(in srgb, var(--palette-rose) 55%, transparent);
+  --accent-ink: var(--palette-vibrant); /* full-strength accent text on dark backgrounds */
 }
 [data-dark="night"], .menu, .nav.menu-open, .nav.dark[data-surface="night"] { --bg: var(--section-night); }
 [data-dark] { background: var(--bg); color: var(--ink); }
@@ -88,9 +87,9 @@ button { font: inherit; }
 .nav.scrolled { background: color-mix(in srgb, var(--bg) 66%, transparent); box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--shadow) 38%, transparent), inset 0 1px 0 color-mix(in srgb, var(--hi) 14%, transparent); }
 .logo { display: flex; align-items: center; gap: 10px; font: 700 18px var(--f-display); letter-spacing: -.02em; text-decoration: none; }
 .logo i { font-style: normal; color: var(--accent); }
-/* round avatar photo; a thin ring keeps it crisp on both light and dark backgrounds */
-.mark { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 14%, transparent); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
-.logo:hover .mark { transform: scale(1.08); box-shadow: 0 0 0 2px var(--accent); }
+/* profile photo with an accent ring (a thin gap keeps the ring crisp against the photo) */
+.mark { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+.logo:hover .mark { transform: scale(1.08); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent), 0 0 14px 2px color-mix(in srgb, var(--accent) 45%, transparent); }
 .links { position: relative; display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
 .links a { position: relative; z-index: 1; display: block; padding: 9px 16px; border-radius: 99px; color: var(--mute); text-decoration: none; transition: color .25s; }
 .links a:hover, .links a:focus-visible, .links a.on { color: var(--ink); }
@@ -163,7 +162,7 @@ button { font: inherit; }
 /* about */
 .about .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden;
-  background: linear-gradient(160deg, var(--mist), color-mix(in srgb, var(--accent) 30%, var(--mist))); }
+  background: linear-gradient(160deg, var(--mist), color-mix(in srgb, var(--accent) 22%, var(--mist))); }
 .portrait img { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; height: 88%; width: auto; max-width: none; transform-origin: 50% 100%; }
 .portrait figcaption { position: absolute; left: 16px; top: 16px; background: var(--panel); color: var(--ink); padding: 8px 14px; border-radius: 99px; font-size: 13px; }
 .lead { font: 300 clamp(22px, 2.4vw, 30px)/1.35 var(--f-display); letter-spacing: -.01em; margin: 24px 0; }
@@ -269,7 +268,7 @@ button { font: inherit; }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
 .chips label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); font-size: 14px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .chips label:hover { border-color: var(--accent-line); }
-.chips input:checked + label { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips input:checked + label { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chips input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 .c-form .f { display: grid; gap: 6px; font-size: 14px; color: var(--mute); }
 .c-form input:not([type=radio]), .c-form textarea { font: 16px var(--f-body); padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--shadow) 25%, transparent); color: var(--ink); min-height: 48px; }

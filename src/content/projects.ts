@@ -6,7 +6,7 @@ export type Project = {
   title: string;
   summary: string;
   tags: string[];
-  color: string; // card / case-study colour — a palette variable, e.g. "var(--palette-rose)" (see content/theme.ts)
+  color: string; // card / case-study colour — a palette variable, e.g. "var(--palette-cobalt)" (see content/theme.ts)
   year: string;
   role: string;
   links?: { live?: string; repo?: string };
