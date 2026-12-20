@@ -189,14 +189,14 @@ button { font: inherit; }
 .prog { width: min(240px, 40vw); height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .prog i { display: block; height: 100%; width: 100%; background: var(--accent-line); transform-origin: left; transform: scaleX(0); }
 .rail { display: flex; gap: 20px; width: max-content; padding-inline: max(calc((100vw - 1240px) / 2), 16px) 5vw; will-change: transform; }
-.rail.static { flex-direction: column; width: auto; padding: 0; max-width: 1240px; margin-inline: auto; }
+.rail.static { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); width: auto; padding: 0; max-width: 1240px; margin-inline: auto; }
 .card { flex: 0 0 min(82vw, 520px); background: var(--panel); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: border-color .3s; }
 .card:hover { border-color: var(--accent-line); }
 /* --c is the project's colour, set per card from content/projects.ts */
 .shot { aspect-ratio: 16/10; position: relative; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 45%, transparent), var(--bg) 72%); }
 .shot .ui { position: absolute; inset: 14% 10% -6%; border-radius: 12px; background: color-mix(in srgb, var(--shadow) 70%, var(--bg)); box-shadow: 0 30px 60px color-mix(in srgb, var(--shadow) 45%, transparent); padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
 .shot .cover { object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.shot .cover.contain { object-fit: contain; padding: 4% 6% 0; }
+.shot .cover.contain { object-fit: contain; padding: 2% 4%; }
 .card:hover .shot .cover { transform: scale(1.04); }
 .badge { position: absolute; left: 14px; top: 14px; z-index: 1; padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); border: 1px solid var(--line); backdrop-filter: blur(8px); }
 .shot .ui i { display: flex; gap: 5px; }
