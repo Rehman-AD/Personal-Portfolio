@@ -2,10 +2,11 @@
 
 export const site = {
   name: "Rehman",
-  title: "Software engineer",
-  headline: "Software engineer building calm, fast products for the web.",
+  // Used in the browser tab, search results and link previews.
+  title: "DevOps Engineer & AI/ML Automation Expert",
+  headline: "DevOps engineer automating the cloud, CI/CD and AI/ML workflows.",
   intro:
-    "I design and ship full-stack applications with Next.js, TypeScript and cloud tooling, and write about what I learn along the way.",
+    "I build reliable infrastructure on AWS, Azure and GCP, automate delivery pipelines, and put AI/ML to work so teams ship faster with less manual effort.",
   location: "Based in Pakistan · working remotely",
   timeZone: "Asia/Karachi",
   available: true,

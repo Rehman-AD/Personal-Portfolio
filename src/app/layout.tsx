@@ -10,9 +10,9 @@ const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["lati
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} · ${site.title}`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },
   description: site.intro,
-  openGraph: { title: `${site.name} · ${site.title}`, description: site.intro, images: ["/images/rehman-hero-studio.webp"], type: "website" },
+  openGraph: { title: `${site.name} | ${site.title}`, description: site.intro, images: ["/images/rehman-hero-studio.webp"], type: "website" },
 };
 
 export const viewport: Viewport = {
