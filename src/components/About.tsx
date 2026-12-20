@@ -19,10 +19,19 @@ export default function About() {
       gsap.fromTo(".portrait", { rotate: -2, scale: 0.96 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { ...st } });
 
       // Lead paragraph darkens word by word as you read down.
-      // GSAP can't tween CSS variables, so read the real colours from the page.
+      // GSAP can't tween CSS variables or color-mix() results, so read the real colours
+      // from the page and turn them into plain rgb() by painting one pixel.
       const lead = ref.current!.querySelector(".lead")!;
-      const ink = getComputedStyle(lead).color;
-      const mute = getComputedStyle(lead.nextElementSibling ?? lead).color;
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const toRgb = (css: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = css;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      };
+      const ink = toRgb(getComputedStyle(lead).color);
+      const mute = toRgb(getComputedStyle(lead.nextElementSibling ?? lead).color);
       SplitText.create(".lead", {
         type: "words",
         autoSplit: true,
