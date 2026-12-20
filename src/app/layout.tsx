@@ -3,6 +3,7 @@ import { Inter, Inter_Tight } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 import { site } from "@/content/site";
+import { palette, paletteVars } from "@/content/theme";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -17,14 +18,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f0eee9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1215" },
+    // browser toolbar colour on phones — follows the palette
+    { media: "(prefers-color-scheme: light)", color: palette.paper },
+    { media: "(prefers-color-scheme: dark)", color: palette.forest },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
+    // the palette from content/theme.ts is set here as CSS variables, server-rendered so there's no colour flash
+    <html lang="en" className={`${inter.variable} ${interTight.variable}`} style={paletteVars}>
       <body>
         <SmoothScroll>
           <main>{children}</main>
