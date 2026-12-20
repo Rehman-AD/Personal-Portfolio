@@ -16,11 +16,11 @@ export const site = {
   links: {
     linkedin: "https://www.linkedin.com/in/rehman-ahmad-dar",
     github: "https://github.com/Rehman-AD",
-    medium: "https://medium.com/", // TODO
+    medium: "https://medium.com/@rehmand110",
     x: "https://x.com/rehmand94708077",
   },
-  // Your Medium username without "@", used to pull your latest articles automatically.
-  mediumUser: "", // TODO e.g. "rehman"
+  // Medium username without "@" — the Writing section pulls your latest articles from it automatically.
+  mediumUser: "rehmand110",
 };
 
 export const about = {
@@ -46,11 +46,4 @@ export const jobs = [
   { years: "2024 — now", role: "Senior Software Engineer", org: "Product studio", text: "Lead the frontend of client products from first prototype to launch; set up the design system and performance budgets." },
   { years: "2022 — 2024", role: "Full-Stack Developer", org: "SaaS startup", text: "Built billing, onboarding and admin features across a Next.js and Node.js stack." },
   { years: "2020 — 2022", role: "Frontend Developer", org: "Digital agency", text: "Shipped marketing sites and web apps with React, with a focus on animation and accessibility." },
-];
-
-// Shown only when mediumUser is empty or the feed can't be reached.
-export const fallbackPosts = [
-  { title: "Scroll animation that respects your users", link: "https://medium.com/", meta: "6 min read" },
-  { title: "Turning a photo into a 3D model with Blender and Three.js", link: "https://medium.com/", meta: "9 min read" },
-  { title: "What I learned shipping my first Next.js app to Vercel", link: "https://medium.com/", meta: "5 min read" },
 ];
