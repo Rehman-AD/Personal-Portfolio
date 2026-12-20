@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   themeColor: [
     // browser toolbar colour on phones — follows the palette
     { media: "(prefers-color-scheme: light)", color: palette.paper },
-    { media: "(prefers-color-scheme: dark)", color: palette.forest },
+    { media: "(prefers-color-scheme: dark)", color: palette.ink },
   ],
 };
 
