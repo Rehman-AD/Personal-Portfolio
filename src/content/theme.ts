@@ -1,39 +1,40 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //  THE COLOUR PALETTE — change the values here and the whole site follows.
-//  These become CSS variables (--palette-paper, --palette-cobalt, …) on <html>;
-//  globals.css maps them to roles (background, text, accent, dark sections…).
+//  These become CSS variables (--palette-black, --palette-cyan, …) on <html>;
+//  globals.css maps them to roles (background, text, accent, sections…).
 //  Nothing else in the site uses a hard-coded colour.
+//
+//  Direction (from dark-UI research): near-black instead of pure #000, slightly
+//  lighter surfaces for depth, off-white text, ONE electric accent used sparingly.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const palette = {
-  // page
-  paper: "#F0EEE9", // light page background (warm off-white)
-  charcoal: "#16191D", // text on light pages
-  cream: "#ECE9E3", // text on dark backgrounds
-  ink: "#0F1215", // page background in dark mode
+  // surfaces (darkest → lightest)
+  night: "#060607", // contact section, mobile menu
+  black: "#0A0A0B", // main page background
+  carbon: "#111215", // alternate sections: skills strip, gallery, work, footer
+
+  // text
+  ivory: "#EDEDEF", // main text (off-white is easier on the eyes than pure white)
   white: "#FFFFFF",
 
-  // sections
-  slate: "#12161B", // dark sections: skills strip, gallery, selected work, footer
-  night: "#0B0E13", // deepest sections: contact, mobile menu
+  // THE accent — electric cyan: buttons, the dot after the name, the ring around
+  // the profile photo, coloured text, progress lines, hover borders, glows.
+  cyan: "#40E0FF",
 
-  // THE accent — one vibrant colour for everything that should pop:
-  // buttons, the dot after the name, the ring around the profile photo,
-  // coloured text, progress lines, hover borders, glows.
-  vibrant: "#FF4D6D",
-  mist: "#C9D6DF", // soft neutral glow behind the hero photo, About card
-
-  // extras
+  // status (kept separate from the accent)
   ok: "#2FBF71", // "available" dot, success messages
-  error: "#FF9A9A", // error messages
-  gold: "#FFE9B8", // little lights in the contact section
-  cobalt: "#2D4BFF", // project card colour
-  coral: "#E8734A", // project card colour
-  steel: "#8FB3C9", // project card colour
-  shadow: "#000000", // shadows
+  error: "#FF7A7A", // error messages
+
+  // project card colours
+  cobalt: "#2D4BFF",
+  coral: "#E8734A",
+  steel: "#8FB3C9",
+
+  shadow: "#000000",
 } as const;
 
-/** CSS custom properties for the root element: { "--palette-paper": "#F0EEE9", … } */
+/** CSS custom properties for the root element: { "--palette-black": "#0A0A0B", … } */
 export const paletteVars = Object.fromEntries(
   Object.entries(palette).map(([k, v]) => [`--palette-${k}`, v]),
 ) as Record<string, string>;

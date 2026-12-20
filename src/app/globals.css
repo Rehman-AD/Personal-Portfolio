@@ -5,39 +5,38 @@
    3. Every rule in this file uses only these role variables — no hard-coded colours.
    ═════════════════════════════════════════════════════════════════════════════ */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark; /* the site is always dark */
 
-  /* page (light mode → dark mode) */
-  --bg: light-dark(var(--palette-paper), var(--palette-ink));
-  --ink: light-dark(var(--palette-charcoal), var(--palette-cream));
-  --mute: color-mix(in srgb, var(--ink) 66%, var(--bg));
-  --line: color-mix(in srgb, var(--ink) 14%, var(--bg));
-  --panel: light-dark(var(--palette-white), color-mix(in srgb, var(--palette-cream) 5%, var(--palette-ink)));
+  /* page */
+  --bg: var(--palette-black);
+  --ink: var(--palette-ivory);
+  --mute: color-mix(in srgb, var(--ink) 62%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 12%, var(--bg));
+  --panel: color-mix(in srgb, var(--ink) 5%, var(--bg)); /* cards sit slightly lighter than the page */
 
-  /* the one vibrant accent — everything that should pop uses it */
-  --accent: var(--palette-vibrant); /* fills, dots, rings, highlights */
+  /* the one accent — everything that should pop uses it */
+  --accent: var(--palette-cyan); /* fills, dots, rings, highlights */
   --accent-line: var(--accent); /* progress lines, hover borders, underlines */
   --accent-2: var(--accent); /* glows */
-  /* accent as text: on light backgrounds it's deepened a touch so small text stays readable */
-  --accent-ink: light-dark(color-mix(in srgb, var(--palette-vibrant) 80%, var(--palette-charcoal)), var(--palette-vibrant));
-  --on-accent: var(--palette-charcoal); /* text placed on an accent fill (best contrast on a bright colour) */
+  --accent-ink: var(--accent); /* accent used as text */
+  --on-accent: var(--palette-black); /* text placed on an accent fill */
+  --glow: color-mix(in srgb, var(--accent) 16%, transparent); /* soft light behind photos */
 
   /* buttons */
   --btn: var(--accent);
   --btn-ink: var(--on-accent);
-  --btn-hover: color-mix(in srgb, var(--palette-vibrant) 82%, var(--palette-white));
+  --btn-hover: color-mix(in srgb, var(--palette-cyan) 78%, var(--palette-white));
   --btn-edge: transparent;
-  --mist: var(--palette-mist); /* soft neutral background glow */
 
   /* sections */
-  --section-dark: var(--palette-slate); /* skills strip, gallery, work, footer, case-study header */
+  --section-dark: var(--palette-carbon); /* skills strip, gallery, work, footer, case-study header */
   --section-night: var(--palette-night); /* contact, mobile menu */
 
   /* misc */
   --ok: var(--palette-ok);
   --error: var(--palette-error);
   --shadow: var(--palette-shadow);
-  --star: var(--palette-gold);
+  --star: color-mix(in srgb, var(--palette-cyan) 55%, var(--palette-white)); /* little lights in contact */
   --hi: var(--palette-white); /* top-edge highlight on glass */
 
   --pad: max(5vw, 16px);
@@ -45,16 +44,14 @@
   --f-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
 }
 
-/* Dark surfaces: anything marked data-dark (plus the header while it sits over one)
-   gets light text on a palette background. Components inside just use --ink, --mute… */
+/* Alternate sections: anything marked data-dark (plus the header while it sits over one)
+   uses the slightly lighter "carbon" surface; data-dark="night" uses the deepest black.
+   Text roles are recalculated against that surface. */
 [data-dark], .nav.dark, .nav.menu-open, .menu {
-  color-scheme: dark;
   --bg: var(--section-dark);
-  --ink: var(--palette-cream);
-  --mute: color-mix(in srgb, var(--palette-cream) 66%, var(--bg));
-  --line: color-mix(in srgb, var(--palette-cream) 13%, var(--bg));
-  --panel: color-mix(in srgb, var(--palette-cream) 5%, var(--bg));
-  --accent-ink: var(--palette-vibrant); /* full-strength accent text on dark backgrounds */
+  --mute: color-mix(in srgb, var(--ink) 62%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 12%, var(--bg));
+  --panel: color-mix(in srgb, var(--ink) 5%, var(--bg));
 }
 [data-dark="night"], .menu, .nav.menu-open, .nav.dark[data-surface="night"] { --bg: var(--section-night); }
 [data-dark] { background: var(--bg); color: var(--ink); }
@@ -127,7 +124,8 @@ button { font: inherit; }
 /* hero */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 96px var(--pad) 40px; overflow: hidden; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
-  background: radial-gradient(60% 55% at 62% 42%, color-mix(in srgb, var(--mist) 70%, transparent), transparent 70%), var(--bg); }
+  /* a soft accent light behind the portrait lifts the dark clothes off the black page */
+  background: radial-gradient(42% 58% at 74% 52%, var(--glow), transparent 72%), var(--bg); }
 .giant { position: absolute; z-index: -1; left: 0; right: 0; top: 16svh; text-align: center; font: 300 clamp(88px, 22vw, 360px)/.82 var(--f-display); letter-spacing: -.06em; opacity: .09; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
 .giant-inner { display: inline-block; will-change: transform; }
 /* hero portrait: box matches the cut-out's shape, so it is never cropped */
@@ -162,7 +160,7 @@ button { font: inherit; }
 /* about */
 .about .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden;
-  background: linear-gradient(160deg, var(--mist), color-mix(in srgb, var(--accent) 22%, var(--mist))); }
+  background: radial-gradient(80% 70% at 50% 70%, color-mix(in srgb, var(--accent) 22%, var(--panel)), var(--panel)); border: 1px solid var(--line); }
 .portrait img { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; height: 88%; width: auto; max-width: none; transform-origin: 50% 100%; }
 .portrait figcaption { position: absolute; left: 16px; top: 16px; background: var(--panel); color: var(--ink); padding: 8px 14px; border-radius: 99px; font-size: 13px; }
 .lead { font: 300 clamp(22px, 2.4vw, 30px)/1.35 var(--f-display); letter-spacing: -.01em; margin: 24px 0; }
@@ -294,12 +292,12 @@ button { font: inherit; }
   .c-form { order: 3; }
 }
 
-.footer { padding: 40px var(--pad) 0; font-size: 14px; overflow: hidden; color: var(--mute); }
+.footer { position: relative; padding: 28px var(--pad); font-size: 14px; overflow: hidden; color: var(--mute); }
 .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 1; }
 .footer .wrap a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; color: var(--mute); text-decoration: none; }
 .footer .wrap a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 4px; }
-/* same tinted giant name as the hero, sitting at the very bottom of the page */
-.footer-giant { margin: clamp(16px, 3vw, 40px) calc(var(--pad) * -1) 0; text-align: center; font: 300 clamp(88px, 22vw, 360px)/.8 var(--f-display); letter-spacing: -.06em; text-transform: uppercase; white-space: nowrap; color: var(--ink); opacity: .1; user-select: none; pointer-events: none; padding-bottom: .04em; }
+/* tinted name fitted inside the compact footer, sitting behind the links like the hero's */
+.footer-giant { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 300 clamp(64px, 9vw, 112px)/.8 var(--f-display); letter-spacing: -.06em; text-transform: uppercase; white-space: nowrap; color: var(--ink); opacity: .07; user-select: none; pointer-events: none; overflow: hidden; }
 
 /* case study pages */
 .cs-hero { padding: 140px var(--pad) 64px; }

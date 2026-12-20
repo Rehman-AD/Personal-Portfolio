@@ -17,11 +17,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    // browser toolbar colour on phones — follows the palette
-    { media: "(prefers-color-scheme: light)", color: palette.paper },
-    { media: "(prefers-color-scheme: dark)", color: palette.ink },
-  ],
+  themeColor: palette.black, // browser toolbar colour on phones — follows the palette
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
