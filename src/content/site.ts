@@ -12,7 +12,7 @@ export const site = {
   available: true,
   email: "hello@yourdomain.dev", // TODO: your real email
   replyTime: "2 days",
-  url: "https://your-portfolio.vercel.app", // TODO: your Vercel URL
+  url: "https://rehman-portfolio-snowy.vercel.app", // change if you add a custom domain
   links: {
     linkedin: "https://www.linkedin.com/in/rehman-ahmad-dar",
     github: "https://github.com/Rehman-AD",
