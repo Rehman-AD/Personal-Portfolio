@@ -82,7 +82,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact band" id="contact" ref={ref} data-dark>
+    <section className="contact band" id="contact" ref={ref} data-dark="night">
       <div className="wrap">
         <div className="c-text">
           <span className="pill"><span className="dot" />Open to freelance and full-time roles</span>

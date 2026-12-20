@@ -6,7 +6,7 @@ export type Project = {
   title: string;
   summary: string;
   tags: string[];
-  color: string; // accent used on the card and case-study header
+  color: string; // card / case-study colour — a palette variable, e.g. "var(--palette-rose)" (see content/theme.ts)
   year: string;
   role: string;
   links?: { live?: string; repo?: string };
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Atlas Dashboard",
     summary: "Real-time analytics workspace with role-based access, live charts and exportable reports.",
     tags: ["Next.js", "PostgreSQL", "WebSockets"],
-    color: "#2d4bff",
+    color: "var(--palette-rose)",
     year: "2025",
     role: "Lead frontend engineer",
     sections: [
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "Trailhead",
     summary: "Route-planning app for hikers with offline maps, elevation profiles and group trip sharing.",
     tags: ["React Native", "Mapbox", "Node.js"],
-    color: "#2fbf71",
+    color: "var(--palette-teal)",
     year: "2024",
     role: "Full-stack developer",
     sections: [
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     title: "Ledgerly",
     summary: "Invoicing and expense tool for freelancers with recurring billing and PDF exports.",
     tags: ["TypeScript", "Stripe", "Prisma"],
-    color: "#e8734a",
+    color: "var(--palette-rose)",
     year: "2023",
     role: "Full-stack developer",
     sections: [
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "Glacier UI",
     summary: "An open-source component library with motion presets and accessible defaults.",
     tags: ["React", "GSAP", "Storybook"],
-    color: "#8fb3c9",
+    color: "var(--palette-teal)",
     year: "2023",
     role: "Creator",
     sections: [

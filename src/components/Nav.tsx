@@ -66,7 +66,9 @@ export default function Nav() {
         if (frame++ % 3) return; // every third frame is plenty
         const r = n.getBoundingClientRect();
         const under = below(innerWidth / 2, r.top + r.height / 2);
-        n.classList.toggle("dark", !!under?.closest("[data-dark]"));
+        const surface = under?.closest("[data-dark]");
+        n.classList.toggle("dark", !!surface);
+        n.dataset.surface = surface?.getAttribute("data-dark") || ""; // "night" → wine tint, like the section below
         if (!home) return;
         const sec = below(innerWidth / 2, innerHeight * 0.45)?.closest<HTMLElement>("section[id], header[id]");
         const id = sec && ids.has(sec.id) ? sec.id : null;

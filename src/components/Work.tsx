@@ -40,7 +40,7 @@ export default function Work() {
       <div className={`rail${reduced ? " static" : ""}`} ref={rail}>
         {projects.map((p) => (
           <Link className="card" key={p.slug} href={`/work/${p.slug}`}>
-            <div className="shot" style={{ ["--c" as string]: p.color, background: `linear-gradient(150deg, ${p.color}55, #14181d 70%)` }}>
+            <div className="shot" style={{ ["--c" as string]: p.color }}>
               <div className="ui"><i /><u><s /><s /></u></div>
             </div>
             <div className="body">
