@@ -293,12 +293,12 @@ button { font: inherit; }
   .c-form { order: 3; }
 }
 
-.footer { position: relative; padding: 28px var(--pad); font-size: 14px; overflow: hidden; color: var(--mute); }
+.footer { position: relative; padding: 12px var(--pad); font-size: 14px; overflow: hidden; color: var(--mute); }
 .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 1; }
-.footer .wrap a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; color: var(--mute); text-decoration: none; }
+.footer .wrap a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 6px; color: var(--mute); text-decoration: none; }
 .footer .wrap a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 4px; }
 /* tinted name fitted inside the compact footer, sitting behind the links like the hero's */
-.footer-giant { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 300 clamp(64px, 9vw, 112px)/.8 var(--f-display); letter-spacing: -.06em; text-transform: uppercase; white-space: nowrap; color: var(--ink); opacity: .07; user-select: none; pointer-events: none; overflow: hidden; }
+.footer-giant { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 300 clamp(48px, 6vw, 72px)/.8 var(--f-display); letter-spacing: -.06em; text-transform: uppercase; white-space: nowrap; color: var(--ink); opacity: .07; user-select: none; pointer-events: none; overflow: hidden; }
 
 /* case study pages */
 .cs-hero { padding: 140px var(--pad) 64px; }
