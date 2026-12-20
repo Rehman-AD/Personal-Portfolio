@@ -14,7 +14,7 @@ export const site = {
   replyTime: "2 days",
   url: "https://your-portfolio.vercel.app", // TODO: your Vercel URL
   links: {
-    linkedin: "https://www.linkedin.com/", // TODO
+    linkedin: "https://www.linkedin.com/in/rehman-ahmad-dar",
     github: "https://github.com/Rehman-AD",
     medium: "https://medium.com/", // TODO
     x: "https://x.com/rehmand94708077",
