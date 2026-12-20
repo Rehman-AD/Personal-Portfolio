@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -24,7 +25,9 @@ export default function Work() {
         ease: "none",
         scrollTrigger: { ...st, pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(".prog i", { scaleX: s.progress }) },
       });
-      gsap.fromTo(".ui", { y: 30 }, { y: -10, ease: "none", scrollTrigger: { ...st } });
+      // covers drift slightly against the card for depth (placeholder mock UIs where there's no cover yet)
+      const depth = gsap.utils.toArray<HTMLElement>(".shot .cover, .shot .ui");
+      if (depth.length) gsap.fromTo(depth, { yPercent: 4 }, { yPercent: -4, ease: "none", scrollTrigger: { ...st } });
     },
     { scope: ref, dependencies: [ready] },
   );
@@ -41,7 +44,12 @@ export default function Work() {
         {projects.map((p) => (
           <Link className="card" key={p.slug} href={`/work/${p.slug}`}>
             <div className="shot" style={{ ["--c" as string]: p.color }}>
-              <div className="ui"><i /><u><s /><s /></u></div>
+              {p.cover ? (
+                <Image className={`cover ${p.cover.fit ?? "cover"}`} src={p.cover.src} alt={p.cover.alt} fill sizes="(max-width: 760px) 82vw, 520px" />
+              ) : (
+                <div className="ui"><i /><u><s /><s /></u></div>
+              )}
+              {p.platform && <span className="badge">{p.platform}</span>}
             </div>
             <div className="body">
               <h3>{p.title}</h3>

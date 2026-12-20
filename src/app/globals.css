@@ -195,6 +195,10 @@ button { font: inherit; }
 /* --c is the project's colour, set per card from content/projects.ts */
 .shot { aspect-ratio: 16/10; position: relative; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 45%, transparent), var(--bg) 72%); }
 .shot .ui { position: absolute; inset: 14% 10% -6%; border-radius: 12px; background: color-mix(in srgb, var(--shadow) 70%, var(--bg)); box-shadow: 0 30px 60px color-mix(in srgb, var(--shadow) 45%, transparent); padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.shot .cover { object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.shot .cover.contain { object-fit: contain; padding: 4% 6% 0; }
+.card:hover .shot .cover { transform: scale(1.04); }
+.badge { position: absolute; left: 14px; top: 14px; z-index: 1; padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); border: 1px solid var(--line); backdrop-filter: blur(8px); }
 .shot .ui i { display: flex; gap: 5px; }
 .shot .ui i::before, .shot .ui i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); box-shadow: 13px 0 0 var(--line); }
 .shot .ui u { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; text-decoration: none; }
@@ -309,7 +313,23 @@ button { font: inherit; }
 .cs-meta { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 .cs-meta b { display: block; color: var(--ink); font-weight: 600; }
 .cs-meta span { color: var(--mute); }
-.cs-cover { height: clamp(220px, 40vw, 520px); background: linear-gradient(150deg, var(--c), var(--section-dark) 75%); }
+/* banner keeps the image's own 16:9-ish shape (capped in height) so nothing important is cropped */
+.cs-cover { position: relative; aspect-ratio: 16 / 9; max-height: 82svh; width: 100%; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 45%, transparent), var(--section-dark) 75%); }
+.cs-cover img.cover { object-fit: cover; }
+.cs-cover img.contain { object-fit: contain; padding: 3% 6%; }
+.cs-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.cs-list li { position: relative; padding-left: 22px; font-size: 18px; color: var(--mute); }
+.cs-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.cs-results { display: flex; flex-wrap: wrap; gap: 16px; }
+.cs-results div { min-width: 160px; padding: 18px 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.cs-results b { display: block; font: 500 clamp(32px, 4vw, 44px)/1 var(--f-display); letter-spacing: -.03em; color: var(--accent); }
+.cs-results span { display: block; margin-top: 8px; font-size: 14px; color: var(--mute); }
+.cs-stack { display: grid; gap: 16px; }
+.cs-stack b { display: block; margin-bottom: 8px; font-size: 14px; color: var(--ink); }
+.cs-gallery { display: grid; gap: 28px; padding-top: 40px; }
+.cs-gallery figure { margin: 0; }
+.cs-gallery img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+.cs-gallery figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
 .cs-body section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
 .cs-body h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; }
 .cs-body p { margin: 0; font-size: 18px; color: var(--mute); max-width: 40em; }
